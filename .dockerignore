@@ -1,0 +1,11 @@
+.deps
+.git
+.venv
+build
+build-*
+cmake-build-*
+data/generated
+models/generated
+benchmarks/generated
+__pycache__
+*.pyc

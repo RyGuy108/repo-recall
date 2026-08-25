@@ -1,0 +1,312 @@
+{
+  "ann": {
+    "ef_construction": 100,
+    "ef_search": 10,
+    "m": 16,
+    "repo_holdout_exact_overlap": 1.0,
+    "test_exact_overlap": 1.0
+  },
+  "corpus": {
+    "documents": 48,
+    "queries": 48,
+    "repositories": 6,
+    "source_fix_sha256": "192a902b8323f01ff6e076447bea2ffb471482faf799ad49f9916b54169c908b",
+    "source_issue_sha256": "dfd6ca90e72065157d9f72c12225bb1fda5d0d7736c507d47b6210c2957d839b",
+    "source_kind": "merged_github_acquisitions",
+    "split_counts": {
+      "repo_holdout": 8,
+      "test": 10,
+      "train": 25,
+      "validation": 5
+    }
+  },
+  "encoder_benchmarks": [
+    {
+      "batch_size": 1,
+      "batches": 144,
+      "checksum": -7.293422,
+      "dimensions": 384,
+      "encoded_texts": 144,
+      "p50_batch_ms": 102.094417,
+      "p95_batch_ms": 103.348808,
+      "p99_batch_ms": 103.839189,
+      "queries": 48,
+      "repetitions": 3,
+      "split": "all",
+      "texts_per_second": 10.892343,
+      "warmups": 1
+    },
+    {
+      "batch_size": 4,
+      "batches": 36,
+      "checksum": -7.293422,
+      "dimensions": 384,
+      "encoded_texts": 144,
+      "p50_batch_ms": 414.185541,
+      "p95_batch_ms": 416.773636,
+      "p99_batch_ms": 425.563033,
+      "queries": 48,
+      "repetitions": 3,
+      "split": "all",
+      "texts_per_second": 9.651747,
+      "warmups": 1
+    }
+  ],
+  "environment": {
+    "quality": {
+      "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "machine": "arm64",
+      "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+      "processor": "arm"
+    },
+    "service": {
+      "machine": "arm64",
+      "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+      "processor": "arm"
+    }
+  },
+  "format_version": 1,
+  "fusion": {
+    "dense_weight": 0.5,
+    "rrf_k": 20.0,
+    "selection_split": "validation",
+    "sparse_weight": 1.0
+  },
+  "generated_at": "2026-08-25T13:13:10.692059+00:00",
+  "input_artifacts": {
+    "acquisition_manifest": {
+      "bytes": 2050,
+      "sha256": "eee0fa45b70a80c0e6acfac40cab4f28bbb15f3fe350447c70bcd20530e4ca02"
+    },
+    "benchmark_holdout": {
+      "bytes": 3879,
+      "sha256": "9aab3a26c96497998a890205dfb3a714c0e86e8b02330c5304287310c734e0dc"
+    },
+    "benchmark_test": {
+      "bytes": 3839,
+      "sha256": "06b592869ea5eeef87506a98841dd0fa1df097b6d0f391ae4756ac0f81c9b63a"
+    },
+    "corpus_manifest": {
+      "bytes": 1068,
+      "sha256": "5864dc3188bb7600a28ee1f5ec17abe02f5b771522d0ccc398f65c85e2156444"
+    },
+    "encoder_benchmark_0": {
+      "bytes": 251,
+      "sha256": "b5dd4ebd4508d4cce0d80ad402bf74306312b52849a37a66a2b616c0070d279a"
+    },
+    "encoder_benchmark_1": {
+      "bytes": 249,
+      "sha256": "fbcc58b2ba09c4eb0d73649148be027397bca1fc4b2f465074f51ceb5e2c366f"
+    },
+    "hnsw_tuning": {
+      "bytes": 15820,
+      "sha256": "98cbfe558ab3816b67e54bfacd5ed7284e550444783a39197fddb767494ee59c"
+    },
+    "hybrid_tuning": {
+      "bytes": 10463,
+      "sha256": "62cd1ccc1065e0b5f753569eced6beb90a8c27dac37d0c36b64e7b0012eb015c"
+    },
+    "parity": {
+      "bytes": 431,
+      "sha256": "a33b61462db61871f703d39e51805dae658b6a28b5fbd26e93754dbbb574cdeb"
+    },
+    "service_load": {
+      "bytes": 5668,
+      "sha256": "03766d862331bffd850d96e22095b754586763f374e09880c855efb6f5f795e9"
+    }
+  },
+  "limitations": [
+    "The release corpus is intentionally modest; confidence intervals are reported.",
+    "Dense and hybrid tie on held-out quality, so no fusion-uplift claim is made.",
+    "The 48-document HNSW run validates recall and integration, not an ANN speedup.",
+    "HTTP measurements are local-machine results and include native model inference.",
+    "The service remains loopback-first and requires deployment authentication/TLS before remote exposure."
+  ],
+  "model_parity": {
+    "items": 96,
+    "maximum_absolute_error": 8.940696716308594e-08,
+    "minimum_cosine": 0.9999998807907104
+  },
+  "name": "RepoRecall resume-ready release",
+  "quality": {
+    "repo_holdout": {
+      "bm25": {
+        "mrr": 0.9375,
+        "p50_microseconds": 38.084,
+        "p95_microseconds": 184.916,
+        "p99_microseconds": 214.16742,
+        "peak_resident_bytes": 12025856,
+        "queries": 8,
+        "queries_per_second": 16481.706756,
+        "recall_at_3": 1.0
+      },
+      "dense": {
+        "mrr": 1.0,
+        "p50_microseconds": 18.042,
+        "p95_microseconds": 18.167,
+        "p99_microseconds": 20.25792,
+        "peak_resident_bytes": 12288000,
+        "queries": 8,
+        "queries_per_second": 54798.378204,
+        "recall_at_3": 1.0
+      },
+      "hybrid": {
+        "mrr": 1.0,
+        "p50_microseconds": 61.125,
+        "p95_microseconds": 204.58305,
+        "p99_microseconds": 221.75041,
+        "peak_resident_bytes": 12861440,
+        "queries": 8,
+        "queries_per_second": 12015.595113,
+        "recall_at_3": 1.0
+      }
+    },
+    "test": {
+      "bm25": {
+        "mrr": 1.0,
+        "p50_microseconds": 27.458,
+        "p95_microseconds": 95.0,
+        "p99_microseconds": 104.08384,
+        "peak_resident_bytes": 11780096,
+        "queries": 10,
+        "queries_per_second": 29008.570994,
+        "recall_at_3": 1.0
+      },
+      "dense": {
+        "mrr": 1.0,
+        "p50_microseconds": 18.042,
+        "p95_microseconds": 18.208,
+        "p99_microseconds": 32.91741,
+        "peak_resident_bytes": 12222464,
+        "queries": 10,
+        "queries_per_second": 54295.94631,
+        "recall_at_3": 1.0
+      },
+      "hybrid": {
+        "mrr": 1.0,
+        "p50_microseconds": 51.708,
+        "p95_microseconds": 121.042,
+        "p99_microseconds": 131.92393,
+        "peak_resident_bytes": 12648448,
+        "queries": 10,
+        "queries_per_second": 16858.584796,
+        "recall_at_3": 1.0
+      }
+    }
+  },
+  "release_gates": [
+    {
+      "detail": "48 queries, 6 repositories, splits={'repo_holdout': 8, 'test': 10, 'train': 25, 'validation': 5}",
+      "name": "corpus_size_and_splits",
+      "passed": true
+    },
+    {
+      "detail": "{'cross_split_exact_queries': 0, 'cross_split_fixes': 0}",
+      "name": "split_leakage_audit",
+      "passed": true
+    },
+    {
+      "detail": "maximum absolute error=8.941e-08",
+      "name": "native_model_parity",
+      "passed": true
+    },
+    {
+      "detail": "validation split selected rrf_k=20.0, dense_weight=0.5",
+      "name": "validation_only_fusion_selection",
+      "passed": true
+    },
+    {
+      "detail": "hybrid Recall@3 >= 0.80 on chronological test and repository holdout",
+      "name": "held_out_retrieval",
+      "passed": true
+    },
+    {
+      "detail": "HNSW exact top-3 overlap >= 0.95 on both held-out splits",
+      "name": "ann_exact_overlap",
+      "passed": true
+    },
+    {
+      "detail": "all fixed-matrix requests returned 200",
+      "name": "service_load_matrix",
+      "passed": true
+    }
+  ],
+  "resume_bullets": [
+    "Built RepoRecall, a C++20 hybrid incident-to-fix retrieval engine with custom BM25, exact cosine search, weighted reciprocal-rank fusion, memory-mapped versioned indexes, HNSW, and atomic hot reloads.",
+    "Implemented native 384-D MiniLM inference with ONNX Runtime and WordPiece tokenization, matching the official Python pipeline within 8.94e-08 max error across 96 release items.",
+    "Created a provenance-preserving 48-pair benchmark across six C++ repositories; achieved 1.00 Recall@3/MRR on 10 chronological-test and 8 repository-holdout queries with validation-frozen hybrid settings.",
+    "Shipped bounded-worker HTTP and gRPC serving with health/Prometheus metrics and overload controls; measured 39.5 req/s at 101.0 ms p50 using four local workers."
+  ],
+  "service": {
+    "matrix": [
+      {
+        "concurrency": 1,
+        "p50_milliseconds": 103.256875,
+        "p95_milliseconds": 104.58173315,
+        "p99_milliseconds": 104.77356066,
+        "requests": 24,
+        "requests_per_second": 9.946995292993154,
+        "statuses": {
+          "200": 24
+        }
+      },
+      {
+        "concurrency": 2,
+        "p50_milliseconds": 101.5515625,
+        "p95_milliseconds": 102.25020174999999,
+        "p99_milliseconds": 102.43431566,
+        "requests": 24,
+        "requests_per_second": 19.690343358681613,
+        "statuses": {
+          "200": 24
+        }
+      },
+      {
+        "concurrency": 4,
+        "p50_milliseconds": 100.99489600000001,
+        "p95_milliseconds": 101.85950809999999,
+        "p99_milliseconds": 101.93772441,
+        "requests": 24,
+        "requests_per_second": 39.51397533938823,
+        "statuses": {
+          "200": 24
+        }
+      },
+      {
+        "concurrency": 8,
+        "p50_milliseconds": 200.586146,
+        "p95_milliseconds": 201.22713115,
+        "p99_milliseconds": 201.45013859,
+        "requests": 24,
+        "requests_per_second": 39.70839150371599,
+        "statuses": {
+          "200": 24
+        }
+      }
+    ],
+    "maximum_observed_resident_bytes": 227229696,
+    "queue_capacity": 32,
+    "worker_matched_point": {
+      "concurrency": 4,
+      "p50_milliseconds": 100.99489600000001,
+      "p95_milliseconds": 101.85950809999999,
+      "p99_milliseconds": 101.93772441,
+      "requests": 24,
+      "requests_per_second": 39.51397533938823
+    },
+    "workers": 4
+  },
+  "status": "passed",
+  "uncertainty": {
+    "method": "95% Wilson score interval for binary Recall@3",
+    "repo_holdout_recall_at_3_wilson_95": [
+      0.6755924351161198,
+      1.0
+    ],
+    "test_recall_at_3_wilson_95": [
+      0.7224672001371107,
+      0.9999999999999999
+    ]
+  },
+  "version": "1.0.0"
+}

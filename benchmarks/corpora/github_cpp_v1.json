@@ -1,0 +1,61 @@
+{
+  "format_version": 1,
+  "name": "github-cpp-v1",
+  "purpose": "Cross-project retrieval of completed software fixes from real issue reports",
+  "repositories": [
+    {"name": "fmtlib/fmt", "split_role": "chronological"},
+    {"name": "gabime/spdlog", "split_role": "chronological"},
+    {"name": "facebook/rocksdb", "split_role": "chronological"},
+    {"name": "catchorg/Catch2", "split_role": "chronological"},
+    {"name": "google/googletest", "split_role": "chronological"},
+    {"name": "microsoft/onnxruntime", "split_role": "repository_holdout"}
+  ],
+  "acquisition": {
+    "discovery": "linked-pulls",
+    "include_not_planned": false,
+    "min_issue_characters": 80,
+    "max_closed_issues_considered_per_repository": 500,
+    "max_pairs_per_repository": 100,
+    "accepted_linkage": [
+      "merged_pull_closing_syntax",
+      "merged_pull_closing_commit",
+      "direct_closing_commit"
+    ]
+  },
+  "splits": {
+    "train_ratio": 0.7,
+    "validation_ratio": 0.15,
+    "repository_holdout": ["microsoft/onnxruntime"],
+    "group_by": ["linked_fix", "exact_source_query"]
+  },
+  "pilot": {
+    "max_closed_issues_considered_per_repository": 8,
+    "max_pairs_per_repository": 3,
+    "expected_queries": 18,
+    "expected_documents": 18,
+    "embedding_baselines": [
+      "fnv1a64-token-bigram-v1-384d",
+      "sentence-transformers/all-MiniLM-L6-v2@f7db80e231ab089dda227e0ed3850ce7b3b10116"
+    ],
+    "fusion_selection_split": "validation"
+  },
+  "release_v1": {
+    "expected_queries": 48,
+    "expected_documents": 48,
+    "minimum_chronological_test_queries": 10,
+    "minimum_repository_holdout_queries": 8,
+    "retrieval_top_k": 3,
+    "embedding": "sentence-transformers/all-MiniLM-L6-v2@f7db80e231ab089dda227e0ed3850ce7b3b10116",
+    "fusion_selection_split": "validation",
+    "required_evidence": [
+      "corpus_and_acquisition_sha256",
+      "cross_split_leakage_audit",
+      "native_python_embedding_parity",
+      "bm25_dense_hybrid_held_out_matrix",
+      "hnsw_exact_top_k_overlap",
+      "encoder_latency_and_throughput",
+      "concurrent_service_load_matrix",
+      "confidence_intervals_and_limitations"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package reporecall.v1;
+
+enum RetrievalMode {
+  RETRIEVAL_MODE_UNSPECIFIED = 0;
+  RETRIEVAL_MODE_BM25 = 1;
+  RETRIEVAL_MODE_DENSE = 2;
+  RETRIEVAL_MODE_HYBRID = 3;
+}
+
+message SearchRequest {
+  string query = 1;
+  RetrievalMode mode = 2;
+  uint32 top_k = 3;
+}
+
+message SearchHit {
+  uint32 rank = 1;
+  string id = 2;
+  double score = 3;
+  string repository = 4;
+  string title = 5;
+  string url = 6;
+}
+
+message SearchResponse {
+  uint64 generation = 1;
+  RetrievalMode mode = 2;
+  string query = 3;
+  repeated SearchHit hits = 4;
+}
+
+message Empty {}
+
+message HealthResponse {
+  string status = 1;
+  uint64 generation = 2;
+  uint64 documents = 3;
+}
+
+message ReloadResponse {
+  uint64 generation = 1;
+}
+
+service RepoRecall {
+  rpc Search(SearchRequest) returns (SearchResponse);
+  rpc Health(Empty) returns (HealthResponse);
+  rpc Reload(Empty) returns (ReloadResponse);
+}

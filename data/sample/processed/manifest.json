@@ -1,0 +1,49 @@
+{
+  "counts": {
+    "distractor_documents": 0,
+    "documents": 12,
+    "linked_documents": 12,
+    "queries": 12,
+    "repositories": 3,
+    "splits": {
+      "repo_holdout": 4,
+      "test": 2,
+      "train": 4,
+      "validation": 2
+    }
+  },
+  "embeddings": {
+    "algorithm": "fnv1a64-token-bigram-v1",
+    "dimensions": 64,
+    "model": null,
+    "normalized": true,
+    "provider": "hashing"
+  },
+  "format_version": 1,
+  "leakage_audit": {
+    "cross_split_exact_queries": 0,
+    "cross_split_fixes": 0
+  },
+  "sources": {
+    "fixes": {
+      "path": "fixes.jsonl",
+      "sha256": "bdc7cff5e0e4c74bb5085a313dae8c0c9352d1571fd2d65e1201990651f10611"
+    },
+    "issues": {
+      "path": "issues.jsonl",
+      "sha256": "a4c7720328507abf178c66e43830d57b2dfa5d80433862998bb2194615f204eb"
+    }
+  },
+  "split_policy": {
+    "grouped_by": [
+      "linked_fix",
+      "exact_source_query"
+    ],
+    "holdout_repositories": [
+      "demo/scheduler"
+    ],
+    "kind": "chronological_grouped_with_repository_holdout",
+    "train_ratio": 0.7,
+    "validation_ratio": 0.15
+  }
+}

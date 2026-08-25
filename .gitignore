@@ -1,0 +1,15 @@
+build/
+build-*/
+.deps/
+cmake-build-*/
+.venv/
+__pycache__/
+*.py[cod]
+compile_commands.json
+.DS_Store
+:memory:.ses
+
+# Generated corpora can become large. Keep only the small deterministic sample.
+data/generated/
+models/generated/
+benchmarks/generated/

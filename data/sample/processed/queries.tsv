@@ -1,0 +1,14 @@
+# reporecall-queries-v1
+id	split	repository	timestamp	text	relevant_ids
+issue:cache:11	train	demo/cache	2026-01-03T09:00:00Z	Configuration stays stale after a deployment Workers continue using an old feature flag until the process restarts. Cache invalidation does not occur when the configuration version changes.	pr:cache:31
+issue:cache:18	train	demo/cache	2026-02-08T10:00:00Z	Parallel cache refresh can deadlock Two refresh workers acquire the entry and eviction locks in opposite order during heavy traffic, leaving requests blocked indefinitely.	pr:cache:44
+issue:cache:27	validation	demo/cache	2026-03-19T11:00:00Z	Expired entries grow memory without bound The cache removes expired keys from the lookup table but retains their value buffers after repeated cleanup cycles.	commit:cache:a7f2
+issue:cache:39	test	demo/cache	2026-04-22T12:00:00Z	Warmup rejects valid keys containing colons Startup restoration treats a namespaced cache key as malformed and skips it, causing a cold cache after every restart.	pr:cache:72
+issue:payments:101	train	demo/payments	2026-01-10T09:30:00Z	Checkout submits twice after network reconnect Customers occasionally receive duplicate charges when the client loses its connection and retries the same payment request.	pr:payments:205
+issue:payments:118	train	demo/payments	2026-02-14T10:30:00Z	Refund total loses fractional cents Partial refund calculations drift because intermediate currency values are converted through binary floating point.	commit:payments:b81e
+issue:payments:133	validation	demo/payments	2026-03-21T11:30:00Z	Webhook signature fails after proxy normalization Signed callbacks are rejected when an edge proxy changes header capitalization even though the payload and secret are correct.	pr:payments:244
+issue:payments:149	test	demo/payments	2026-04-25T12:30:00Z	Settlement worker repeats completed batch A worker crash after committing the ledger but before acknowledging the queue causes the same settlement batch to run again.	pr:payments:271
+issue:scheduler:14	repo_holdout	demo/scheduler	2026-02-17T08:00:00Z	Daylight saving transition skips recurring task A daily job scheduled near the clock change is advanced by a fixed duration and never fires on the transition day.	pr:scheduler:28
+issue:scheduler:22	repo_holdout	demo/scheduler	2026-03-18T08:00:00Z	Shutdown hangs with an idle worker The process waits forever because a sleeping worker is not notified when the stop signal is set.	commit:scheduler:c901
+issue:scheduler:30	repo_holdout	demo/scheduler	2026-04-20T08:00:00Z	Large retry count overflows delay Exponential backoff wraps to a negative duration after many failures and creates a tight retry loop.	pr:scheduler:55
+issue:scheduler:7	repo_holdout	demo/scheduler	2026-01-15T08:00:00Z	Canceled job still runs after failover Leadership changes can restore a previously canceled timer from the replicated log and execute the task.	pr:scheduler:19
