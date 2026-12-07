@@ -1,33 +1,19 @@
 # RepoRecall
 
-RepoRecall is a C++20 hybrid retrieval engine that matches a software incident, bug report, or
-stack trace to the historical fix most likely to help. C++ owns the online path—tokenization,
-MiniLM inference, indexing, ranking, and serving—while Python is limited to offline corpus
-acquisition, model export, and evaluation.
+RepoRecall searches historical GitHub issues and fixes using a new bug report or stack trace. It ranks likely matches and returns the source records for inspection.
 
-**Status:** v1.0.0 resume-ready release
+## How it works
 
-## What it demonstrates
+Python prepares the corpus, evaluation splits, and reference embeddings offline. The C++20 engine ranks sparse matches with BM25 and dense matches with MiniLM embeddings, then combines both lists with weighted reciprocal rank fusion. The dense path supports exact cosine search and optional HNSW for approximate search. The service can reload versioned index snapshots while requests finish on the previous snapshot.
 
-- Custom BM25, exact cosine search, and weighted reciprocal-rank fusion
-- Native 384-D MiniLM inference through ONNX Runtime with WordPiece tokenization and pooling
-- Versioned sparse and dense indexes, memory-mapped vectors, immutable snapshots, and atomic reloads
-- Optional HNSW approximate search measured against exact-search ground truth
-- Bounded-worker HTTP and gRPC services with health checks, Prometheus metrics, and overload control
-- Leakage-aware chronological and repository-held-out evaluation with validation-only tuning
+The CLI and HTTP service share the search engine. Native MiniLM inference uses ONNX Runtime, and a separate optional build adds gRPC. See the [service notes](docs/SERVICE.md) for queue limits and deployment boundaries.
 
-## Quick start
+## Run locally
 
-Requirements: a C++20 compiler, Python 3, Make, and optionally CMake 3.20+.
+Use a C++20 compiler, Python 3, and Make. The default check builds the engine and generates a deterministic sample with local vectors.
 
 ```bash
 make check
-```
-
-This builds the native engine, creates the deterministic offline sample, runs the C++ and Python
-tests, and executes a hybrid retrieval evaluation.
-
-```bash
 ./build/reporecall search \
   --documents data/sample/processed/documents.tsv \
   --document-vectors data/sample/processed/document_vectors.tsv \
@@ -35,87 +21,4 @@ tests, and executes a hybrid retrieval evaluation.
   --mode hybrid --top-k 3
 ```
 
-Equivalent CMake workflow:
-
-```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel
-ctest --test-dir build --output-on-failure
-```
-
-On macOS, CMake can also be invoked directly from
-`/Applications/CMake.app/Contents/bin/cmake`; adding it to `PATH` is optional.
-
-## Native service
-
-```bash
-./build/reporecall serve \
-  --documents data/sample/processed/documents.tsv \
-  --document-vectors data/sample/processed/document_vectors.tsv \
-  --host 127.0.0.1 --port 8080 \
-  --workers 4 --queue-capacity 128 \
-  --mode hybrid --top-k 3
-```
-
-```bash
-curl --request POST \
-  --data-binary "duplicate request after a connection retry" \
-  "http://127.0.0.1:8080/search?mode=hybrid&top_k=3"
-
-curl http://127.0.0.1:8080/healthz
-curl http://127.0.0.1:8080/metrics
-```
-
-The default binding is loopback-only. The included transports do not provide authentication or
-TLS; review [the service boundary](docs/SERVICE.md) before exposing them remotely.
-
-## Optional production paths
-
-Dependencies are downloaded into ignored project-local directories; they do not need to be added
-to the shell's `PATH`.
-
-```bash
-make hnsw-check        # approximate-search integration
-make pretrained-check  # pinned MiniLM + native parity
-make grpc-check        # native gRPC transport
-make full-check        # ONNX and gRPC in one build
-```
-
-After acquiring the frozen public corpus and model artifacts, reproduce every release gate and
-regenerate machine-specific timings with:
-
-```bash
-make resume-release
-```
-
-That pipeline rebuilds the corpus, embeddings, parity evidence, persisted indexes, validation
-tuning, held-out retrieval matrix, HNSW comparison, encoder benchmarks, service load matrix, and
-final report. See [benchmarks/README.md](benchmarks/README.md) for acquisition and evaluation details.
-
-## Architecture
-
-```text
-GitHub issues + fixes
-        |
-        v
-Python acquisition, normalization, splits, and reference embeddings
-        |
-        v
-C++20 engine: BM25 + MiniLM/cosine + weighted RRF + optional HNSW
-        |
-        +--> versioned persisted indexes and memory-mapped vectors
-        +--> CLI evaluation
-        +--> bounded HTTP and gRPC services
-```
-
-## Repository layout
-
-```text
-include/reporecall/  Public C++ interfaces
-src/                 Native engine, CLI, HTTP, and gRPC implementation
-tools/python/        Offline acquisition, evaluation, and release tooling
-tests/               C++ and Python test suites
-benchmarks/          Corpus policy, workloads, and v1.0.0 evidence
-data/sample/         Deterministic offline example
-docs/                Index, model, service, gRPC, and phase contracts
-```
+Use `make pretrained-check` for native-model parity and `make hnsw-check` to compare approximate retrieval with exact search. The [release benchmark](benchmarks/RELEASE_RESULTS.md) used 48 issue/fix pairs from six repositories. Hybrid search found the labeled fix in the top three for all 18 held-out queries. Dense search matched that result on the same small sample. See the [benchmark guide](benchmarks/README.md) to reproduce the evaluation and service timings.
