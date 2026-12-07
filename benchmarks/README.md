@@ -25,6 +25,7 @@ The first real-corpus policy is versioned in `corpora/github_cpp_v1.json`. The 1
 the acquisition and evaluation pipeline; v1.0.0 expands it to 48 issue/fix pairs, preserves source
 digests and the repository holdout, checks native pretrained parity, and compares BM25, exact dense,
 validation-selected hybrid retrieval, HNSW, encoder inference, and the online service.
+No 280-query, 30-repository run is recorded in this repository. Use only the pilot or v1.0.0 scope and metrics with their matching artifacts; neither run measures user adoption.
 
 See [`PILOT_RESULTS.md`](PILOT_RESULTS.md) for the explicitly caveated 18-query model-upgrade and
 systems smoke results. See [`RELEASE_RESULTS.md`](RELEASE_RESULTS.md) for the gated v1.0.0 evidence,
